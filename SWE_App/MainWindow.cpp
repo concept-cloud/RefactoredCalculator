@@ -2,6 +2,7 @@
 #include "MainWindow.h"
 #include "ButtonFactory.h"
 
+//merged button factory
 
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
 
