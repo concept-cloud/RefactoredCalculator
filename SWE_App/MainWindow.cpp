@@ -36,7 +36,6 @@ EVT_SIZE(MainWindow::OnResize)
 
 wxEND_EVENT_TABLE()
 
-enum TrigFunk { SIN = 0, COS = 1, TAN = 2 };
 
 
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, "Calculator")
