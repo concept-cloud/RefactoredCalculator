@@ -1,7 +1,6 @@
 #pragma once
 #include "App.h"
 #include <wx/wx.h>
-#include "Calculator.h"
 
 
 enum {
@@ -20,9 +19,16 @@ public:
 
 private:
 	wxTextCtrl* Output;
+    bool lastBtnEquals = false;
 
 	std::vector<std::pair<int, const wxString>> ButtonInfo =
 	{
+    {ID_BUTTON_BASE + 23, " SIN "},
+    {ID_BUTTON_BASE + 22, " COS "},
+    {ID_BUTTON_BASE + 21, " TAN "},
+    {ID_BUTTON_BASE + 24, " ( "},
+    {ID_BUTTON_BASE + 25, " ) "},
+
     {ID_BUTTON_BASE + 7, "7"},
     {ID_BUTTON_BASE + 8, "8"},
     {ID_BUTTON_BASE + 9, "9"},
@@ -49,12 +55,6 @@ private:
 
 	};
 
-    std::vector<std::pair<int, const wxString>> TrigButtonInfo =
-    {
-    {ID_BUTTON_BASE + 23, "SIN "},
-    {ID_BUTTON_BASE + 22, "COS "},
-    {ID_BUTTON_BASE + 21, "TAN "},
-    };
 
 	//Command Events
 
@@ -63,6 +63,8 @@ private:
 	void OnAbout(wxCommandEvent& event);             
 	void OnAdvancedFeatures(wxCommandEvent& event);  
 	void OnResize(wxSizeEvent& event);
+    void OnCharBlock(wxKeyEvent& event);
+    void FontExpand();
     
 };
 
