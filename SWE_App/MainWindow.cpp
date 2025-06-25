@@ -1,51 +1,28 @@
 
 #include "MainWindow.h"
+#include "ButtonFactory.h"
+#include "CalculatorProcessor.h"
 
-//merge with dev
-//merge with main
-
-
-
+//Merge with CalculatorProcessor
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
-EVT_BUTTON(ID_BUTTON_BASE + 0, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 1, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 2, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 3, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 4, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 5, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 6, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 7, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 8, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 9, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 10, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 11, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 12, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 13, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 14, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 15, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 16, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 17, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 18, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 19, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 20, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 21, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 22, MainWindow::OnGenericButton)
-EVT_BUTTON(ID_BUTTON_BASE + 23, MainWindow::OnGenericButton)
+
 EVT_MENU(wxID_EXIT, MainWindow::OnExit)
 EVT_MENU(wxID_ABOUT, MainWindow::OnAbout)
 EVT_SIZE(MainWindow::OnResize) 
 
 wxEND_EVENT_TABLE()
 
-//enum TrigFunk { SIN = 0, COS = 1, TAN = 2 };
+enum TrigFunk { SIN = 0, COS = 1, TAN = 2 };
 
 
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, "Calculator")
 {
+    Bind(wxEVT_BUTTON, &MainWindow::OnGenericButton, this, ID_BUTTON_BASE, ID_BUTTON_LAST);
+
     wxPanel* text = new wxPanel(this, wxID_ANY);
-    Output = new wxTextCtrl(text, wxID_ANY, "", wxDefaultPosition, wxDefaultSize, wxTE_READONLY | wxBORDER_NONE);
+    Output = new wxTextCtrl(text, wxID_ANY, "", wxDefaultPosition, wxDefaultSize, wxBORDER_NONE);
+    Output->Bind(wxEVT_CHAR, &MainWindow::OnCharBlock, this);
     wxBoxSizer* mainSizer = new wxBoxSizer(wxVERTICAL);
-    wxPanel* STCPanel = new wxPanel(this, wxID_ANY);
     wxPanel* Numbers = new wxPanel(this, wxID_ANY);
     
     
@@ -53,76 +30,20 @@ MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, "Calculator")
     textSizer->Add(Output, 1, wxEXPAND | wxALL, 5);
     text->SetSizer(textSizer);
 
-    wxGridSizer* STCGrid = new wxGridSizer(1, 3, 2, 2);
-    wxButton* TrigSin = new wxButton(STCPanel, ID_BUTTON_BASE + 23, "SIN ");
-    wxButton* TrigCos = new wxButton(STCPanel, ID_BUTTON_BASE + 22, "COS ");
-    wxButton* TrigTan = new wxButton(STCPanel, ID_BUTTON_BASE + 21, "TAN ");
-    STCGrid->Add(TrigSin, 0, wxEXPAND | wxALL, 5);
-    STCGrid->Add(TrigCos, 0, wxEXPAND | wxALL, 5);
-    STCGrid->Add(TrigTan, 0, wxEXPAND | wxALL, 5);
+    wxGridSizer* numGrid = new wxGridSizer(5, 5, 2, 2);
+    for (const auto& [id, label] : ButtonInfo)
+    {
+        numGrid->Add(ButtonFactory::CreateAddButton(Numbers, id,label),  1, wxEXPAND | wxALL, 5);
+    }
 
-    
-    STCPanel->SetSizer(STCGrid);
-
-    wxGridSizer* numGrid = new wxGridSizer(4, 5, 2, 2);
-    wxButton* button0 = new wxButton(Numbers, ID_BUTTON_BASE + 0, "0");
-    wxButton* button1 = new wxButton(Numbers, ID_BUTTON_BASE + 1, "1");
-    wxButton* button2 = new wxButton(Numbers, ID_BUTTON_BASE + 2, "2");
-    wxButton* button3 = new wxButton(Numbers, ID_BUTTON_BASE + 3, "3");
-    wxButton* button4 = new wxButton(Numbers, ID_BUTTON_BASE + 4, "4");
-    wxButton* button5 = new wxButton(Numbers, ID_BUTTON_BASE + 5, "5");
-    wxButton* button6 = new wxButton(Numbers, ID_BUTTON_BASE + 6, "6");
-    wxButton* button7 = new wxButton(Numbers, ID_BUTTON_BASE + 7, "7");
-    wxButton* button8 = new wxButton(Numbers, ID_BUTTON_BASE + 8, "8");
-    wxButton* button9 = new wxButton(Numbers, ID_BUTTON_BASE + 9, "9");
-    wxButton* buttondot = new wxButton(Numbers, ID_BUTTON_BASE + 10, ".");
-    wxButton* buttonneg = new wxButton(Numbers, ID_BUTTON_BASE + 11, "( - )");
-    wxButton* buttonplus = new wxButton(Numbers, ID_BUTTON_BASE + 12, " + ");
-    wxButton* buttonminus = new wxButton(Numbers, ID_BUTTON_BASE + 13, " - ");
-    wxButton* buttondivide = new wxButton(Numbers, ID_BUTTON_BASE + 14, " / ");
-    wxButton* buttonmultiply = new wxButton(Numbers, ID_BUTTON_BASE + 15, " * ");
-    wxButton* buttonpercent = new wxButton(Numbers, ID_BUTTON_BASE + 17, " % ");
-    wxButton* buttondel = new wxButton(Numbers, ID_BUTTON_BASE + 18, "DEL");
-    wxButton* buttonclear = new wxButton(Numbers, ID_BUTTON_BASE + 19, "AC");
-    wxButton* buttonsum = new wxButton(Numbers, ID_BUTTON_BASE + 20, "=");
-
-    //line 1
-    numGrid->Add(button7, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(button8, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(button9, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(buttondel, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(buttonclear, 0, wxEXPAND | wxALL, 5);
-
-    //line 2
-    numGrid->Add(button4, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(button5, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(button6, 0, wxEXPAND | wxALL, 5); 
-    numGrid->Add(buttonmultiply, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(buttondivide, 0, wxEXPAND | wxALL, 5);
-  
-
-    //line 3
-    numGrid->Add(button1, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(button2, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(button3, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(buttonplus, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(buttonminus, 0, wxEXPAND | wxALL, 5);
-
-    //line 4
-    numGrid->Add(button0, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(buttondot, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(buttonneg, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(buttonsum, 0, wxEXPAND | wxALL, 5);
-    numGrid->Add(buttonpercent, 0, wxEXPAND | wxALL, 5);
-
-    Numbers->SetMinSize(wxSize(400, 200));
+ 
     Numbers->SetSizer(numGrid);
-    mainSizer->Add(text, wxSizerFlags(1).Expand().Border(wxLEFT | wxRIGHT)); 
-    mainSizer->Add(STCPanel, wxSizerFlags(1).Expand().Border(wxLEFT | wxRIGHT));
-    mainSizer->Add(Numbers, wxSizerFlags(1).Expand().Border(wxLEFT | wxRIGHT | wxBOTTOM));
+    mainSizer->Add(text, 1, wxEXPAND | wxALL, 5); 
+
+    mainSizer->Add(Numbers, 3, wxEXPAND | wxALL, 5);
 
     SetSizer(mainSizer);
-    SetMinSize(wxSize(400, 400)); 
+    SetMinSize(wxSize(400, 450)); 
     SetSize(400, 400);
     Layout();
     wxMenu * menuFile = new wxMenu;
@@ -149,23 +70,50 @@ MainWindow::~MainWindow()
 
 void MainWindow::OnGenericButton(wxCommandEvent& event)
 {
-    Calculator Calc;
     int id = event.GetId();
     wxString current = Output->GetValue();
-    if (current == "Undefined - Cant Divide by 0" || current == "Error with % by 0" || current == "Invalid Number" || current == "Invalid Trig")
+
+    if (current == "Error: mismatched parentheses" || current == "Error" || current == "Error - divide by zero" ||  current == "Error - modulo by zero")
     {
         Output->Clear();
     }
 
     if (id == ID_BUTTON_BASE + 21 || id == ID_BUTTON_BASE + 22 || id == ID_BUTTON_BASE + 23)
     {
-        Output->Clear();
+        if (lastBtnEquals)
+        {
+            Output->Clear();
+            lastBtnEquals = false;
+        }
+        if (id == ID_BUTTON_BASE + 23)  // SIN
+        {
+            Output->AppendText("SIN (  )");
+            Output->SetInsertionPoint(Output->GetInsertionPoint() - 2);
+            return;
+        }
+        else if (id == ID_BUTTON_BASE + 22)  // COS
+        {
+            Output->AppendText("COS (  )");
+            Output->SetInsertionPoint(Output->GetInsertionPoint() - 2);
+            return;
+        }
+        else if (id == ID_BUTTON_BASE + 21)  // TAN
+        {
+            Output->AppendText("TAN (  )");
+            Output->SetInsertionPoint(Output->GetInsertionPoint() - 2); 
+            return;
+        }
     }
+
+
 
     if (id == ID_BUTTON_BASE + 20)  // "=" button
     {
-            wxString result = Calc.Calculate(Output->GetValue());
-            Output->SetValue(result);
+        CalculatorProcessor& Calc = CalculatorProcessor::GetInstance();
+        wxString result = Calc.Calculate(Output->GetValue());
+        Output->SetValue(result);
+        Output->SetInsertionPointEnd(); // ensure im at the end of the text so i can keep using operators
+        lastBtnEquals = true;
         return;
     }
 
@@ -176,6 +124,7 @@ void MainWindow::OnGenericButton(wxCommandEvent& event)
         {
             current.RemoveLast();
             Output->SetValue(current);
+            Output->SetInsertionPointEnd();
         }
         return;
     }
@@ -191,6 +140,11 @@ void MainWindow::OnGenericButton(wxCommandEvent& event)
     }
     if (id == ID_BUTTON_BASE + 11)  // "Neg" button
     {
+        if (lastBtnEquals)
+        {
+            Output->Clear();
+            lastBtnEquals = false;
+        }
         Output->AppendText('-');
         return;
     }
@@ -198,7 +152,23 @@ void MainWindow::OnGenericButton(wxCommandEvent& event)
     wxButton* btn = dynamic_cast<wxButton*>(event.GetEventObject());
     if (btn && Output)
     {
-        Output->AppendText(btn->GetLabel());
+        wxString label = btn->GetLabel();
+        
+    
+        if (lastBtnEquals) //let me keep using operators on my answers but clear if its a new number.
+        {
+            if (label.IsNumber() || label == ".")
+            {
+                Output->Clear();
+            }
+        }
+        long insertionPoint = Output->GetInsertionPoint();
+        wxString currentText = Output->GetValue();
+        currentText.insert(insertionPoint, label);
+        Output->SetValue(currentText);
+        Output->SetInsertionPoint(insertionPoint + label.length());
+
+        lastBtnEquals = false;
     }
 }
 
@@ -209,7 +179,7 @@ void MainWindow::OnExit(wxCommandEvent& event)
 
 void MainWindow::OnAbout(wxCommandEvent& event)
 {
-    wxMessageBox("This calculator was created\nGreg Hudler\nThis is a College Lab Assignment currently on Version 1.0.0\n\nCreated with wxWidgets in C++ on Visual Stuidio 2022",
+    wxMessageBox("This calculator was created by\nGreg Hudler\nThis is a College Lab Assignment currently on Version 1.0.0\n\nCreated with wxWidgets in C++ on Visual Stuidio 2022",
         "About", wxOK | wxICON_INFORMATION, this);
 }
 
@@ -221,5 +191,46 @@ void MainWindow::OnAdvancedFeatures(wxCommandEvent& event)
 
 void MainWindow::OnResize(wxSizeEvent& event)
 {
+    event.Skip(); // allows the expand all functions to work (default behaviors)
+    FontExpand(); 
 
+}
+
+
+void MainWindow::OnCharBlock(wxKeyEvent& event)
+{
+}
+
+void MainWindow::FontExpand() //set the font of the buttons and the text window
+{
+    {
+        wxSize size = GetClientSize();
+        int width = size.GetWidth();
+        int height = size.GetHeight();
+
+
+        int fontSize = std::max(10, std::min(24, std::min(width, height) / 25));
+
+        wxFont font(fontSize, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_NORMAL); 
+
+        if (Output)
+            Output->SetFont(font);
+
+        wxWindowList& children = GetChildren();
+        for (wxWindowList::iterator it = children.begin(); it != children.end(); ++it)
+        {
+            wxWindow* child = *it;
+
+            wxWindowList& subChildren = child->GetChildren();
+            for (wxWindowList::iterator subIt = subChildren.begin(); subIt != subChildren.end(); ++subIt)
+            {
+                wxWindow* w = *subIt;
+                wxButton* btn = dynamic_cast<wxButton*>(w);
+                if (btn)
+                    btn->SetFont(font);
+            }
+        }
+
+        Layout(); 
+    }
 }
