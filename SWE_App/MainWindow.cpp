@@ -3,7 +3,7 @@
 #include "ButtonFactory.h"
 #include "CalculatorProcessor.h"
 
-
+//Merge with CalculatorProcessor
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
 
 EVT_MENU(wxID_EXIT, MainWindow::OnExit)
