@@ -3,7 +3,7 @@
 #include "../SWE_App/ButtonFactory.h"
 #include "../SWE_App/ButtonFactory.cpp"
 #include <wx/wx.h>
-//merge with utesting
+//merge with dev from ustesting
 
 namespace Microsoft::VisualStudio::CppUnitTestFramework {
     template<> inline std::wstring ToString<wxString>(const wxString& v) { return v.ToStdWstring(); }
