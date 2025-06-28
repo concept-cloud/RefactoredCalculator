@@ -10,7 +10,7 @@ namespace Microsoft {
 	namespace VisualStudio {
 		namespace CppUnitTestFramework {
 			template<> inline std::wstring ToString<wxString>(const wxString& v) { return v.ToStdWstring(); }
-		}
+		} // with correct wxWidgets installed I was able to take all the casting out of the methods below and this method worked.
 	}
 }
 
@@ -28,96 +28,76 @@ namespace CalculatorProcessorTests
 		{
 			Assert::AreEqual(true, true);
 		}
-		TEST_METHOD(Adition)
+		TEST_METHOD(Addition)
 		{
-			std::wstring expected = L"3";
+			wxString expected = "3";
 			wxString test = "1 + 2";
-
-			std::wstring result = TestThis.Calculate(test).ToStdWstring();
-
+			wxString result = TestThis.Calculate(test);
 			Assert::AreEqual(expected, result);
 		}
 
 		TEST_METHOD(Subtraction)
 		{
-			std::wstring expected = L"3";
+			wxString expected = "3";
 			wxString test = "5 - 2";
-
-			std::wstring result = TestThis.Calculate(test).ToStdWstring();
-
+			wxString result = TestThis.Calculate(test);
 			Assert::AreEqual(expected, result);
 		}
 		TEST_METHOD(Multiplication)
 		{
-			std::wstring expected = L"10";
+			wxString expected = "10";
 			wxString test = "5 * 2";
-
-			std::wstring result = TestThis.Calculate(test).ToStdWstring();
-
+			wxString result = TestThis.Calculate(test);
 			Assert::AreEqual(expected, result);
 		}
 		TEST_METHOD(Division)
 		{
-			std::wstring expected = L"10";
+			wxString expected = "10";
 			wxString test = "20 / 2";
-
-			std::wstring result = TestThis.Calculate(test).ToStdWstring();
-
+			wxString result = TestThis.Calculate(test);
 			Assert::AreEqual(expected, result);
 		}
 		TEST_METHOD(Modulus)
 		{
-			std::wstring expected = L"3";
+			wxString expected = "3";
 			wxString test = "7 % 4";
-
-			std::wstring result = TestThis.Calculate(test).ToStdWstring();
-
+			wxString result = TestThis.Calculate(test);
 			Assert::AreEqual(expected, result);
 		}
 		TEST_METHOD(Parentheses)
 		{
-			std::wstring expected = L"20";
+			wxString expected = "20";
 			wxString test = "( 2 + 3 ) * 4";
-
-			std::wstring result = TestThis.Calculate(test).ToStdWstring();
-
+			wxString result = TestThis.Calculate(test);
 			Assert::AreEqual(expected, result);
 		}
 		TEST_METHOD(ERRORTooFewOperands)
 		{
-			std::wstring expected = L"Error";
+			wxString expected = "Error";
 			wxString test = "+ 3";
-
-			std::wstring result = TestThis.Calculate(test).ToStdWstring();
-
+			wxString result = TestThis.Calculate(test);
 			Assert::AreEqual(expected, result);
 		}
 		TEST_METHOD(ERRORDivideByZero)
 		{
-			std::wstring expected = L"Error - divide by zero";
+			wxString expected = "Error - divide by zero";
 			wxString test = "5 / 0";
-
-			std::wstring result = TestThis.Calculate(test).ToStdWstring();
-
+			wxString result = TestThis.Calculate(test);
 			Assert::AreEqual(expected, result);
 		}
 		TEST_METHOD(OrderOfOperationgMbeforeAdd)
 		{
-			std::wstring expected = L"14";
+			wxString expected = "14";
 			wxString test = "2 + 3 * 4";
-
-			std::wstring result = TestThis.Calculate(test).ToStdWstring();
-
+			wxString result = TestThis.Calculate(test);
 			Assert::AreEqual(expected, result);
 		}
 
 		TEST_METHOD(OrderOfOperationsLtoR)
 		{
-			std::wstring expected = L"4";
+			wxString expected = "4";
 			wxString test = "8 / 4 * 2";
-
-			std::wstring result = TestThis.Calculate(test).ToStdWstring();
-
+			wxString result = TestThis.Calculate(test);
 			Assert::AreEqual(expected, result);
 		}
 

@@ -10,5 +10,7 @@
 #include <wx/string.h>
 #include <wx/tokenzr.h>
 
+//^^^^^^^^^^^^^^^ No issues on a different computer with wxWidgets installed through vcpkg
+
 // add headers that you want to pre-compile here
 #endif //PCH_H
